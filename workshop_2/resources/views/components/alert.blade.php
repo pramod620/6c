@@ -1,14 +1,14 @@
+@props(['type' => 'success'])
 
-@if (session('success'))
-    <div class="alert alert-success" role="status">
-        {{ session('success') }}
+@if (session($type))
+    <div class="alert alert-{{ $type }}" role="status">
+        {{ session($type) }}
     </div>
 @endif
 
 @if ($errors->any())
     <div class="alert alert-error" role="alert">
         <strong>Please correct the following errors:</strong>
-
         <ul>
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
