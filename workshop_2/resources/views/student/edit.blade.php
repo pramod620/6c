@@ -1,20 +1,13 @@
+<x-layouts.app title="Edit Student">
+    <h1>Edit Student</h1>
 
-@extends('layouts.app')
+    <form action="{{ route('students.update', $student) }}" method="POST">
+        @csrf
+        @method('PUT')
 
-@section('title', 'Edit Student')
+        <x-students.form :student="$student" />
 
-@section('content')
-    <div class="page-header">
-        <h1>Edit Student</h1>
-        <p>Update the details for {{ $student->name }}.</p>
-    </div>
-
-    <section class="card">
-        <form
-            action="{{ route('students.update', $student) }}"
-            method="POST"
-        >
-            @include('student._form')
-        </form>
-    </section>
-@endsection
+        <button type="submit" class="btn">Update Student</button>
+        <a href="{{ route('students.show', $student) }}">Cancel</a>
+    </form>
+</x-layouts.app>
