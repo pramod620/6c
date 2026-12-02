@@ -1,23 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Training Institute')</title>
-@vite(['resources/css/app.css'])
-
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Home') | Training Institute</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    @include('partials.navbar')
+    <x-navbar />
 
     <main class="container">
         <x-alert />
-
         @yield('content')
     </main>
 
-    @include('partials.footer')
+    <x-footer />
 </body>
 </html>
