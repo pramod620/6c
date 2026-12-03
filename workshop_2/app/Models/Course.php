@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Course extends Model
 {
@@ -13,6 +14,7 @@ class Course extends Model
         'fee',
         'difficulty',
         'is_active',
+        'user_id',
     ];
 
     protected function casts(): array
@@ -23,4 +25,8 @@ class Course extends Model
             'is_active' => 'boolean',
         ];
     }
+    public function user()
+{
+    return $this->belongsTo(User::class);
+}
 }
