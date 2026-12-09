@@ -15,5 +15,8 @@
     </main>
 
     <x-footer />
+    @yield('scripts')
+
+
 </body>
 </html>
