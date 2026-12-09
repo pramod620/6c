@@ -29,6 +29,19 @@ Route::middleware('guest')->group(function () {
 
 // Authenticated routes
 Route::middleware('auth')->group(function () {
+    // Workshop 5: Course search
+
+    Route::get(
+        '/courses/search',
+        [CourseController::class, 'search']
+    )->name('courses.search');
+
+    // Workshop 5: Student data
+    // student resource route.
+    Route::get(
+        '/students/data',
+        [StudentController::class, 'data']
+    )->name('students.data');
 
     Route::resource('students', StudentController::class);
 
