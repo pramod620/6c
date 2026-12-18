@@ -3,3 +3,16 @@
 /* Tell Tailwind where to find the classes used in Blade and JavaScript. */
 @source "../views";
 @source "../js";
+
+/* Prevent unwanted horizontal page overflow */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* Allow tables to scroll independently */
+.overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
